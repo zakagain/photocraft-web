@@ -1,0 +1,25 @@
+{
+  "name": "PhotoCraft",
+  "short_name": "PhotoCraft",
+  "description": "PhotoCraft image editor — local-first photo editing in the browser, powered by WebAssembly. Runs entirely on your device; nothing is uploaded.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#262626",
+  "theme_color": "#262626",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPjxyZWN0IHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIGZpbGw9IiMyNjI2MjYiIHJ4PSIyMjAiIHJ5PSIyMjAiLz48Y2lyY2xlIGN4PSI1MTIiIGN5PSI1MTIiIHI9IjMwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjU2Ii8+PGNpcmNsZSBjeD0iNTEyIiBjeT0iNTEyIiByPSI3NiIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPgo=",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPjxyZWN0IHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIGZpbGw9IiMyNjI2MjYiIHJ4PSIyMjAiIHJ5PSIyMjAiLz48Y2lyY2xlIGN4PSI1MTIiIGN5PSI1MTIiIHI9IjMwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjU2Ii8+PGNpcmNsZSBjeD0iNTEyIiBjeT0iNTEyIiByPSI3NiIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPgo=",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

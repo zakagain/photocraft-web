@@ -4,7 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
   <title>PhotoCraft</title>
-  
+  <meta name="theme-color" content="#262626">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!--
+    PhotoCraft runs an eframe/winit GUI inside <canvas id="photocraft_canvas">.
+    On Windows (and Linux) Chrome reserves several Ctrl shortcuts for its own UI
+    (Ctrl+K focus address bar, Ctrl+S save page, Ctrl+P print, Ctrl+F find,
+    Ctrl+R reload, Ctrl+D bookmark, Ctrl+U view source, Ctrl+H history, ...).
+    Because the canvas is the page's interactive target, those shortcuts would
+    otherwise trigger the browser and never reach the WASM app.
+
+    This capture-phase listener cancels the browser's default action for the
+    conflicting shortcuts without calling stopPropagation()/stopImmediatePropagation(),
+    so the event keeps propagating down to the canvas and eframe/winit receives
+    and processes it as an app shortcut normally.
+
+    Standard <input> and <textarea> editing is exempt: when typing in a form
+    overlay the browser's own shortcuts (Save, Print, Find, ...) still apply.
+  -->
+  <script>
+    (function () {
+      var BROWSER_SHORTCUT_KEYS = new Set([
+        'k', 'j', 's', 'p', 'f', 'g', 'r', 'd', 'u', 'h', 'e',
+        'o', 'l', '[', ']', '+', '-', '=', '0'
+      ]);
+
+      window.addEventListener('keydown', function (e) {
+        if (!(e.ctrlKey || e.metaKey)) return;
+        if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+        if (BROWSER_SHORTCUT_KEYS.has(e.key.toLowerCase())) {
+          e.preventDefault();
+        }
+      }, { capture: true });
+    })();
+  </script>
+
 <script type="module">
 import init, * as bindings from './photocraft-web-boot-f1b57f4718fcff8.js';
 const wasm = await init({ module_or_path: './photocraft-web-boot-f1b57f4718fcff8_bg.wasm' });
